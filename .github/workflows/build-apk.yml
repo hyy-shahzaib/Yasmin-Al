@@ -1,0 +1,32 @@
+name: Build APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: |
+          unzip -o yasmin-app.zip
+          ls -la
+          if [ -f settings.gradle ] || [ -f settings.gradle.kts ]; then
+            gradle assembleDebug
+          else
+            project_dir=$(find . -maxdepth 2 -type f \\( -name "settings.gradle" -o -name "settings.gradle.kts" \\) -print -quit | xargs -r dirname)
+            if [ -z "$project_dir" ]; then
+              echo "Could not find settings.gradle or settings.gradle.kts" >&2
+              exit 1
+            fi
+            cd "$project_dir"
+            gradle assembleDebug
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yasmin-apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
