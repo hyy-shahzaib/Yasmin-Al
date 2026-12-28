@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasmin AI</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;text-align:center;padding:40px}
+input{width:80%;padding:12px;border-radius:10px;border:none}
+button{padding:12px 20px;border-radius:10px;border:none;background:#00c853;color:#fff}
+#jawab{margin-top:20px}
+</style>
+</head>
+<body>
+<h1>Yasmin AI</h1>
+<p>مجھ سے کچھ پوچھو</p>
+<input id="sawal" placeholder="یہاں لکھو">
+<button onclick="bhejo()">بھیجو</button>
+<div id="jawab"></div>
+<script>
+function bhejo(){
+  var s=document.getElementById('sawal').value;
+  document.getElementById('jawab').innerText='تم نے کہا: '+s;
+}
+</script>
+</body>
+</html>
