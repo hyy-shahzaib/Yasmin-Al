@@ -18,12 +18,15 @@ jobs:
           if [ -f settings.gradle ] || [ -f settings.gradle.kts ]; then
             gradle assembleDebug
           else
-            project_dir=$(find . -maxdepth 2 -type f \\( -name "settings.gradle" -o -name "settings.gradle.kts" \\) -print -quit | xargs -r dirname)
-            if [ -z "$project_dir" ]; then
+            settings_file=$(find . -maxdepth 2 -type f -name settings.gradle -print -quit)
+            if [ -z "$settings_file" ]; then
+              settings_file=$(find . -maxdepth 2 -type f -name settings.gradle.kts -print -quit)
+            fi
+            if [ -z "$settings_file" ]; then
               echo "Could not find settings.gradle or settings.gradle.kts" >&2
               exit 1
             fi
-            cd "$project_dir"
+            cd "$(dirname "$settings_file")"
             gradle assembleDebug
           fi
       - uses: actions/upload-artifact@v4
